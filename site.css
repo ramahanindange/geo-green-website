@@ -238,3 +238,10 @@ a.btn.wa{background:#ffffffdb}.soc a,.dark .soc a:not(.btn,.quick a){background:
 .part{background:linear-gradient(#0a2a9cbd,#0a2a9cbd),url(img/bg-part.jpg) center/cover}
 .facts.f-climate{background:linear-gradient(#0a184480,#0a184480),url(img/bg-climate.jpg) 50% 45%/cover}
 .band2 .quick a{background:#fff}.band2 .quick a:hover{background:var(--sun)}
+.quick,.dark .quick{position:relative;border:0;padding:9px;background:#ffffff1a}
+.quick::before,.quick::after,.story div::before,.story div::after,figcaption::before,figcaption::after{content:"";position:absolute;pointer-events:none;border:0 solid #fff}
+.quick::before{left:0;top:0;width:58%;height:64%;border-width:3px 0 0 3px}
+.quick::after{right:0;bottom:0;width:58%;height:64%;border-width:0 3px 3px 0}
+.story div::before,figcaption::before{left:-7px;top:-7px;width:46%;height:58%;border-width:2px 0 0 2px}
+.story div::after,figcaption::after{right:-7px;bottom:-7px;width:46%;height:58%;border-width:0 2px 2px 0}
+.dark .quick{background:#ffffff0f}.dark .quick input::placeholder{opacity:1}
