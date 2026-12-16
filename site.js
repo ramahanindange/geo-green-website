@@ -25,9 +25,12 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce
   all.set(p,{el,parts,r:0,t:0});io.observe(p)}
 }
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
- const sel='.band2>div>*,.card,.story,.energy figure,details,.next .pri,.nums>div,.cols .in>div,.who>*,.two>*,.ways>img,.feature .in>*,.camp .in>*,.dark .in>div,main section:not(.mast):not(.slider) h2,main section:not(.mast):not(.slider) h3,main section:not(.mast):not(.slider) p,main section:not(.mast):not(.slider) .acts,main section:not(.mast):not(.slider) .more,.vision span';
- const ro=new IntersectionObserver(es=>{let i=0;for(const e of es)if(e.isIntersecting){const t=e.target;t.style.transitionDelay=Math.min(i++,5)*90+'ms';t.classList.add('in');ro.unobserve(t);setTimeout(()=>{t.classList.remove('rv','in');t.style.transitionDelay=''},1500)}},{rootMargin:'0px 0px -40px 0px'});
- for(const t of document.querySelectorAll(sel))if(!t.parentElement.closest(sel)){t.classList.add('rv');ro.observe(t)}
+ const sel='.band2>div>*,.card,.story,.energy figure,details,.next .pri,.nums>div,.cols .in>div,.who>*,.two>*,.ways>img,.feature .in>*,main section:not(.mast):not(.slider) h2,main section:not(.mast):not(.slider) h3,main section:not(.mast):not(.slider) p,main section:not(.mast):not(.slider) .acts,main section:not(.mast):not(.slider) .more,.vision span';
+ const timer=new WeakMap(),hide=(t,up)=>{clearTimeout(timer.get(t));t.classList.remove('in');t.classList.add('rv');t.classList.toggle('rvup',up);t.style.transitionDelay=''};
+ const enter=new IntersectionObserver(es=>{let i=0;for(const e of es){const t=e.target;if(!e.isIntersecting||!t.classList.contains('rv')||t.classList.contains('in'))continue;
+  t.style.transitionDelay=Math.min(i++,5)*80+'ms';t.classList.add('in');timer.set(t,setTimeout(()=>{t.classList.remove('rv','in','rvup');t.style.transitionDelay=''},1400))}},{rootMargin:'0px 0px -40px 0px'});
+ const leave=new IntersectionObserver(es=>{for(const e of es)if(!e.isIntersecting&&!e.target.contains(document.activeElement))hide(e.target,e.boundingClientRect.bottom<=0&&e.boundingClientRect.height>0)});
+ for(const t of document.querySelectorAll(sel))if(!t.parentElement.closest(sel)){hide(t,false);leave.observe(t);enter.observe(t)}
 }
 if($('film')){const v=$('film'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData,ic=()=>{const p=v.paused;$('play').setAttribute('aria-label',p?'Play video':'Pause video');$('play').querySelector('path').setAttribute('d',p?'M8 5l11 7-11 7z':'M8 5v14M16 5v14')};
  let off=calm;v.muted=true;const run=()=>{if(off||document.hidden||!v.offsetParent)v.pause();else v.play().catch(()=>{})};
