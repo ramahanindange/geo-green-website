@@ -224,7 +224,6 @@ a.btn.wa img{width:36px;height:36px}a.btn.wa:hover{background:#dff3e0;border-col
 :root{--tex:url(img/end-blur.jpg)}
 .facts{background:linear-gradient(#0c1d52d4,#0c1d52d4),var(--tex) center/cover}
 .part{background:linear-gradient(#0a2fa8d1,#0a2fa8d1),var(--tex) center/cover}
-.band2{background:var(--tex) center/cover}.band2>div:last-child{background:#0d6a19d4}.band2>div:first-child{background:#0b5c15db}
 .story div,figcaption{background:#ffffffd6}.story p{color:#34426a}
 .btn{background:#12801de6}.btn.alt{background:#ffffff1f}.btn.sun,.dark .btn{background:#ffc24ae0}
 form .btn.alt{background:#ffffff99}
@@ -238,3 +237,4 @@ a.btn.wa{background:#ffffffdb}.soc a,.dark .soc a:not(.btn,.quick a){background:
 .facts a{color:#e3eaff}
 .part{background:linear-gradient(#0a2a9cbd,#0a2a9cbd),url(img/bg-part.jpg) center/cover}
 .facts.f-climate{background:linear-gradient(#0a184480,#0a184480),url(img/bg-climate.jpg) 50% 45%/cover}
+.band2 .quick a{background:#fff}.band2 .quick a:hover{background:var(--sun)}
