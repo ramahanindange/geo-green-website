@@ -219,3 +219,5 @@ a.btn.wa img{width:36px;height:36px}a.btn.wa:hover{background:#dff3e0;border-col
 .soc a:hover{background:var(--sun)!important;transform:translateY(-3px)}
 .soc img,.dark .soc img{width:28px;height:28px;margin:0;padding:0;background:none;border-radius:0}
 .soc span{font:800 19px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
+.rv{opacity:0;translate:0 34px}.rv.in{opacity:1;translate:0 0;transition:opacity .8s ease-out,translate .8s cubic-bezier(.2,.7,.2,1)}
+@media print{.rv{opacity:1;translate:0 0}}
