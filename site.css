@@ -237,5 +237,4 @@ a.btn.wa{background:#ffffffdb}.soc a,.dark .soc a:not(.btn,.quick a){background:
 .facts.f-conservation{background:var(--navy),url(img/bg-conservation.jpg) center/cover}.facts.f-climate{background:var(--navy),url(img/bg-climate.jpg) center/cover}.facts.f-restoration{background:var(--navy),url(img/bg-restoration.jpg) center/cover}.facts.f-energy{background:var(--navy),url(img/bg-energy.jpg) center/cover}
 .facts a{color:#e3eaff}
 .part{background:linear-gradient(#0a2a9cbd,#0a2a9cbd),url(img/bg-part.jpg) center/cover}
-.band2{background:url(img/bg-home.jpg) center/cover}.band2>div:last-child{background:#0a5a15c4}.band2>div:first-child{background:#084a11cc}
 .facts.f-climate{background:linear-gradient(#0a184480,#0a184480),url(img/bg-climate.jpg) 50% 45%/cover}
