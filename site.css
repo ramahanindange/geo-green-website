@@ -209,3 +209,4 @@ section,footer{padding-right:var(--left)}.in{max-width:1200px}
 .dark{overflow:hidden}.dark .tint{background:linear-gradient(#0560b0c9,#0560b0e0)}.dark .in,.dark .base{position:relative}
 .dark .photo{width:100%;max-width:none;margin:0;background:none;padding:0}
 .camp .photo{filter:grayscale(1) brightness(.72) contrast(1.2)}.camp .tint{background:linear-gradient(100deg,#0560b0d9,#0668b8cc)}.camp b{color:#ffe09a}
+.soc{display:flex;flex-wrap:wrap;gap:10px}.dark .soc a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:2px solid #fff;border-radius:4px;font-weight:700;text-decoration:none}.dark .soc a:hover{background:#fff;color:var(--ink)!important}
