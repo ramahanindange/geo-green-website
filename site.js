@@ -12,6 +12,18 @@ $('find').oninput=e=>{const q=e.target.value.trim().toLowerCase(),r=$('hits');r.
  for(const i of f){const a=document.createElement('a');a.href=i[2];a.textContent=i[0]+(i[0]===i[1]?'':' ('+i[1]+')');r.append(a)}
  if(!f.length){const p=document.createElement('p');p.textContent='No matches on the site.';r.append(p)}};
 for(const a of document.querySelectorAll('[data-for]')){const i=$(a.dataset.for),w=()=>{a.href='https://wa.me/255796600800?text='+encodeURIComponent(i.value.trim()||"Hello GEO-GREEN FOUNDATION, I'd like to learn more.")};i.oninput=w;i.onkeydown=e=>{if(e.key==='Enter')a.click()};w()}
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const set=(o,k)=>{o.el.textContent=o.parts.map(p=>p.n===undefined?p.s:(p.from+(p.n-p.from)*k).toLocaleString('en-US',{minimumFractionDigits:p.d,maximumFractionDigits:p.d})).join('')};
+ const all=new Map();
+ const io=new IntersectionObserver(es=>{for(const e of es){const o=all.get(e.target);cancelAnimationFrame(o.r);clearTimeout(o.t);
+  if(!e.isIntersecting){set(o,0);continue}
+  const t0=performance.now(),step=t=>{const x=Math.min(1,Math.max(0,(t-t0)/2000));set(o,1-Math.pow(1-x,3));if(x<1)o.r=requestAnimationFrame(step)};
+  o.r=requestAnimationFrame(step);o.t=setTimeout(()=>{cancelAnimationFrame(o.r);set(o,1)},2300)}});
+ for(const p of document.querySelectorAll('.nums .big')){const full=p.textContent,parts=full.split(/([0-9][0-9.,]*)/).filter(Boolean).map(v=>/^[0-9]/.test(v)?{n:+v.replace(/,/g,''),d:(v.split('.')[1]||'').length,from:0}:{s:v}),num=parts.filter(q=>q.n!==undefined);
+  if(num.length===2){num[0].from=num[0].n;num[1].from=num[0].n}
+  const el=document.createElement('span'),vh=document.createElement('span');el.setAttribute('aria-hidden','true');vh.className='vh';vh.textContent=full;el.textContent=full;p.replaceChildren(el,vh);
+  all.set(p,{el,parts,r:0,t:0});io.observe(p)}
+}
 if($('film')){const v=$('film'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData,ic=()=>{const p=v.paused;$('play').setAttribute('aria-label',p?'Play video':'Pause video');$('play').querySelector('path').setAttribute('d',p?'M8 5l11 7-11 7z':'M8 5v14M16 5v14')};
  let off=calm;v.muted=true;const run=()=>{if(off||document.hidden||!v.offsetParent)v.pause();else v.play().catch(()=>{})};
  $('play').onclick=()=>{off=!v.paused;run()};v.onplay=v.onpause=ic;if(calm){v.removeAttribute('autoplay');v.pause()}

@@ -216,3 +216,5 @@ a.btn.wa img{width:36px;height:36px}a.btn.wa:hover{background:#dff3e0;border-col
 .dark .soc a.w{background:#fff;color:#0b6415!important;gap:9px}.dark .soc a.w:hover{background:#dff3e0;color:#0b6415!important}
 .dark .soc img{width:24px;height:24px;margin:0;padding:0;background:none}
 .cw img{display:inline-block;width:24px;height:24px;vertical-align:-5px;margin-right:7px}
+.nums .big{font-variant-numeric:tabular-nums;position:relative}
+.dark .soc a{gap:9px}
